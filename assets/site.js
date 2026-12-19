@@ -78,7 +78,7 @@ if (shots) {
       const active = cards[index];
       image.src = active.href;
       image.alt = active.querySelector('img').alt;
-      document.getElementById('viewer-label').textContent = (index + 1) + ' / ' + cards.length + '　' + image.alt;
+      document.getElementById('viewer-label').textContent = (index + 1) + ' / ' + cards.length + '　' + active.querySelector('span').textContent;
     }
     cards.forEach((card, i) => card.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -109,4 +109,44 @@ if (shots) {
       if (event.target === viewer) viewer.close();
     });
   }
+}
+
+const switchApp = document.querySelector('.switch-app');
+if (switchApp) {
+  const choices = [...switchApp.querySelectorAll('button')];
+  const zoom = document.querySelector('.guide-zoom');
+  zoom.querySelector('.close').onclick = () => zoom.close();
+  zoom.addEventListener('click', event => {
+    if (event.target === zoom) zoom.close();
+  });
+  for (const choice of choices) {
+    const panel = document.getElementById(choice.getAttribute('aria-controls'));
+    panel.hidden = choice.getAttribute('aria-pressed') !== 'true';
+    choice.addEventListener('click', () => {
+      for (const button of choices) {
+        button.setAttribute('aria-pressed', String(button === choice));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = button !== choice;
+      }
+    });
+    const device = panel.querySelector('.device');
+    const picture = device.querySelector('img');
+    device.addEventListener('click', event => {
+      if (!zoom.showModal || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      const image = zoom.querySelector('img');
+      image.src = picture.src;
+      image.alt = picture.alt;
+      zoom.showModal();
+    });
+    const steps = panel.querySelectorAll('.steps details');
+    for (const step of steps) {
+      step.addEventListener('toggle', () => {
+        if (!step.open) return;
+        for (const other of steps) if (other !== step) other.open = false;
+        picture.src = device.href = step.dataset.src;
+        picture.alt = step.dataset.alt;
+      });
+    }
+  }
+  switchApp.hidden = false;
 }
