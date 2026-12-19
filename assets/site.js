@@ -150,3 +150,23 @@ if (switchApp) {
   }
   switchApp.hidden = false;
 }
+
+const catalog = document.getElementById('projects');
+if (catalog) {
+  const filters = catalog.querySelectorAll('.status-filter a');
+  const updateState = () => {
+    const active = location.hash === '#development' ? '#development' : '#projects';
+    for (const link of filters) {
+      if (link.hash === active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  for (const link of filters) {
+    const selector = link.hash === '#development' ? '.project.in-progress' : '.project';
+    const count = document.createElement('span');
+    count.textContent = catalog.querySelectorAll(selector).length;
+    link.append(count);
+  }
+  updateState();
+  window.addEventListener('hashchange', updateState);
+}
