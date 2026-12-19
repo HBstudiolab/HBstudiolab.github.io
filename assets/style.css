@@ -423,3 +423,84 @@ html:has(.guide-zoom[open]) { overflow: hidden; }
   .catalog-head h2 { font-size: 28px; }
   .status-filter a { padding-inline: 10px; }
 }
+
+/* Language switch and English typography */
+.language-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; color: #48454a; font-size: 15px; font-weight: 650; white-space: nowrap; letter-spacing: -.02em; }
+.language-link:hover { color: #ba4400; }
+.language-link svg { display: block; width: 18px; height: 18px; }
+.topline .language-link { margin-left: 23px; }
+.topline nav { margin-left: auto; gap: clamp(17px,2.1vw,34px); }
+.topline nav a { white-space: nowrap; }
+.topline .brand { white-space: nowrap; }
+:root:lang(en) { word-break: normal; letter-spacing: -.012em; }
+:lang(en) .hero h1 { font-size: clamp(48px,4.7vw,68px); line-height: 1.12; }
+:lang(en) .hero .lead { max-width: 29em; }
+:lang(en) .category { flex-basis: 110px; }
+:lang(en) .help .faq p { padding-left: 128px; }
+:lang(en) .guide h2 { max-width: 10em; padding-right: 20px; text-wrap: balance; }
+:lang(en) .platform { flex-wrap: wrap; }
+:lang(en) .legal { flex-wrap: wrap; }
+:lang(en) .legal a { min-width: 0; }
+:lang(en) .switch-app button { line-height: 1.25; }
+:lang(en) .metric-viewer .viewer-main img { width: min(calc((100dvh - 112px) * .45), calc(100vw - 138px)); }
+:lang(en) .project-intro h1 { font-size: clamp(40px,4.25vw,60px); }
+:lang(en) .steps summary span { flex: none; }
+:lang(en) .shots a { line-height: 1.35; }
+:lang(en) .help h2 { text-wrap: balance; }
+@media (max-width: 1120px) {
+  .topline nav { gap: 16px; font-size: 15px; }
+  .topline .language-link { margin-left: 18px; font-size: 14px; }
+  .brand { font-size: 21px; gap: 7px; }
+  .brand img { width: 32px; }
+  .nav-contact { padding-inline: 14px; }
+  :lang(en) .help .faq p { padding-left: 117px; }
+}
+@media (min-width: 781px) and (max-width: 960px) {
+  .topline nav { gap: 12px; font-size: 14px; }
+  .topline .language-link { margin-left: 12px; gap: 4px; }
+  .topline .brand { font-size: 19px; gap: 5px; }
+  .topline .brand img { width: 28px; }
+  .topline .nav-contact { font-size: 14px; padding-inline: 12px; }
+}
+@media (max-width: 900px) {
+  .topline .language-link { margin-left: auto; margin-right: 14px; }
+  .topline .menu { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; }
+  .topline .menu[aria-expanded=false] .i-close,.topline .menu[aria-expanded=true] .i-menu { display: none; }
+  .topline .menu .i { width: 26px; height: 26px; }
+  .topline:has(.menu:not([hidden])) nav { display: none; }
+  .topline:has(.menu[aria-expanded=true]) nav { display: flex; flex-direction: column; align-items: stretch; position: absolute; top: 100%; left: 0; right: 0; background: var(--paper); padding: 10px 6% 22px; gap: 6px; box-shadow: 0 12px 18px #321e070e; max-height: calc(100dvh - var(--bar)); overflow-y: auto; }
+  .topline:has(.menu[aria-expanded=true]) nav a { display: flex; font-size: 17px; }
+  .topline .nav-contact { width: fit-content; }
+  :lang(en) .hero h1 { font-size: 5vw; }
+}
+@media (max-width: 700px) {
+  .topline .brand { font-size: 19px; }
+  .topline .brand img { width: 30px; }
+  :lang(en) .hero h1 { font-size: clamp(36px,11vw,59px); }
+  :lang(en) .hero .lead { max-width: 24em; }
+  :lang(en) .wide-break { display: none; }
+  :lang(en) .help .faq p { padding-left: 0; }
+  :lang(en) .category { flex: none; }
+  :lang(en) .guide h2 { max-width: none; }
+  :lang(en) .metric-viewer .viewer-main img { width: min(100%, calc((100dvh - 143px) * .45)); }
+  :lang(en) .switch-app { width: fit-content; }
+  :lang(en) .switch-app button { padding-inline: 12px; }
+  :lang(en) .catalog-head h2 { font-size: clamp(26px,7.7vw,32px); }
+  :lang(en) .status-filter a { font-size: 13px; padding-inline: 10px; }
+  :lang(en) .catalog-head { gap: 10px; }
+}
+@media (max-width: 390px) {
+  .topline .language-link { gap: 4px; font-size: 13px; margin-right: 7px; }
+  .topline .brand { font-size: 17px; gap: 5px; }
+  .topline .brand img { width: 27px; }
+  .topline .language-link svg { width: 16px; }
+  :lang(en) .platform { gap: 7px; font-size: 14px; }
+  :lang(en) .platform span { font-size: 13px; padding-inline: 9px; }
+}
+@media (max-width: 350px) {
+  .topline .brand { font-size: 16px; }
+  .topline .brand img { width: 24px; }
+  .topline .language-link { margin-right: 3px; }
+  :lang(en) .catalog-head { flex-direction: column; align-items: flex-start; }
+}
+.topline .menu { order: 3; }

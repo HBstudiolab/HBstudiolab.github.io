@@ -1,3 +1,4 @@
+const inEnglish = document.documentElement.lang === 'en';
 'use strict';
 
 const bar = document.querySelector('.bar');
@@ -8,7 +9,7 @@ window.addEventListener('scroll', indicateScroll, { passive: true });
 
 function showMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  menu.setAttribute('aria-label', inEnglish ? (open ? 'Close menu' : 'Open menu') : (open ? '메뉴 닫기' : '메뉴 열기'));
 }
 menu.hidden = false;
 menu.addEventListener('click', () => showMenu(menu.getAttribute('aria-expanded') === 'false'));
@@ -36,14 +37,14 @@ copy.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(email);
     copy.classList.add('copied');
-    statusText.textContent = '메일 주소를 복사했습니다.';
+    statusText.textContent = inEnglish ? 'Email address copied.' : '메일 주소를 복사했습니다.';
   } catch {
     const range = document.createRange();
     range.selectNodeContents(document.querySelector('.mail a'));
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    statusText.textContent = '선택된 주소를 직접 복사해 주세요.';
+    statusText.textContent = inEnglish ? 'Copy the selected address.' : '선택된 주소를 직접 복사해 주세요.';
   }
   timer = setTimeout(() => {
     statusText.textContent = '';
