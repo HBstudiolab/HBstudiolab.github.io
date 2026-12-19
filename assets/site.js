@@ -1,0 +1,112 @@
+'use strict';
+
+const bar = document.querySelector('.bar');
+const menu = bar.querySelector('.menu');
+function indicateScroll() { bar.classList.toggle('stuck', window.scrollY > 2); }
+indicateScroll();
+window.addEventListener('scroll', indicateScroll, { passive: true });
+
+function showMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+}
+menu.hidden = false;
+menu.addEventListener('click', () => showMenu(menu.getAttribute('aria-expanded') === 'false'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) showMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!bar.contains(event.target)) showMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (menu.getAttribute('aria-expanded') !== 'true') return;
+  if (event.key === 'Escape') {
+    showMenu(false);
+    menu.focus();
+  }
+});
+
+const copy = document.querySelector('.copy');
+const statusText = document.querySelector('.copy-msg');
+copy.hidden = false;
+let timer;
+copy.addEventListener('click', async () => {
+  const email = document.querySelector('.mail a').textContent.trim();
+  clearTimeout(timer);
+  try {
+    await navigator.clipboard.writeText(email);
+    copy.classList.add('copied');
+    statusText.textContent = '메일 주소를 복사했습니다.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(document.querySelector('.mail a'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    statusText.textContent = '선택된 주소를 직접 복사해 주세요.';
+  }
+  timer = setTimeout(() => {
+    statusText.textContent = '';
+    copy.classList.remove('copied');
+  }, 3000);
+});
+
+const shots = document.getElementById('shots');
+if (shots) {
+  const cards = [...shots.querySelectorAll('a')];
+  const controls = document.querySelector('.controls');
+  const prev = controls.querySelector('.prev');
+  const next = controls.querySelector('.next');
+  controls.hidden = false;
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  prev.onclick = () => shots.scrollBy({ left: -step() });
+  next.onclick = () => shots.scrollBy({ left: step() });
+  function updateControls() {
+    prev.disabled = shots.scrollLeft < 2;
+    next.disabled = shots.scrollWidth - shots.scrollLeft - shots.clientWidth < 2;
+  }
+  shots.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls);
+  updateControls();
+
+  const viewer = document.querySelector('.viewer');
+  if (viewer.showModal) {
+    let index = 0;
+    const image = viewer.querySelector('img');
+    function showShot(n) {
+      index = (n + cards.length) % cards.length;
+      const active = cards[index];
+      image.src = active.href;
+      image.alt = active.querySelector('img').alt;
+      document.getElementById('viewer-label').textContent = (index + 1) + ' / ' + cards.length + '　' + image.alt;
+    }
+    cards.forEach((card, i) => card.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showShot(i);
+      viewer.showModal();
+    }));
+    viewer.querySelector('.close').onclick = () => viewer.close();
+    viewer.querySelector('.prev').onclick = () => showShot(index - 1);
+    viewer.querySelector('.next').onclick = () => showShot(index + 1);
+    let touchStart = null;
+    image.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    image.addEventListener('touchend', event => {
+      if (!touchStart || event.touches.length) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - touchStart.clientX;
+      const dy = end.clientY - touchStart.clientY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) showShot(index + (dx < 0 ? 1 : -1));
+      touchStart = null;
+    });
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') showShot(index + 1);
+      if (event.key === 'ArrowLeft') showShot(index - 1);
+    });
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+}
