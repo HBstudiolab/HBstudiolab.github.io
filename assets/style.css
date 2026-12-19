@@ -377,7 +377,6 @@ html:has(.guide-zoom[open]) { overflow: hidden; }
 .cards { display: grid; gap: 38px 28px; grid-template-columns: repeat(2,minmax(0,1fr)); min-width: 0; }
 .project { min-width: 0; }
 .project .cover { border-radius: 20px; aspect-ratio: 16/9; }
-.project .quiz img { object-position: 24% center; transform-origin: left center; }
 .project .metric img { object-position: 10% center; transform-origin: left center; }
 .caption { margin-top: 17px; }
 .caption h4 { font-size: clamp(21px,1.72vw,26px); font-weight: 770; letter-spacing: -.042em; line-height: 1.3; margin: 0; }
